@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Editorial journal palette — warm parchment & terracotta */
+  --color-primary: #9e542e; /* terracotta/cognac accent */
+  --color-primary-dark: #b86b43; /* cognac hover */
+
+  --color-bg: #f5f1eb; /* warm cream paper */
+  --color-text: #575048; /* warm slate-brown body */
+  --color-muted: #6b6359; /* secondary body */
+  --color-heading: #1f1c18; /* deep espresso headings */
+
+  --color-card: rgba(252, 249, 244, 0.55); /* warm translucent parchment */
+  --color-card-border: rgba(214, 197, 179, 0.7); /* ~ #D6C5B3 at 70% */
+
+  /* Alternating section tint palettes */
+  --color-tint-1: #f5f1eb;
+  --color-tint-2: #eae0d5; /* warm tan — Projects */
+  --color-tint-3: #e5d9cc; /* warm linen — Skills/Contact */
+
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@layer components {
+  /* Warm frosted glass — refracts warm tones from behind */
+  .glass {
+    background: var(--color-card);
+    border: 1px solid var(--color-card-border);
+    backdrop-filter: blur(64px) saturate(180%);
+    -webkit-backdrop-filter: blur(64px) saturate(180%);
+    box-shadow: 0 10px 15px -3px rgba(31, 28, 24, 0.05);
+    position: relative;
+  }
+
+  .glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 40%);
+    pointer-events: none;
+  }
+
+  /* Sticky navbar: parchment glass, crisp warm border */
+  .glass-sticky {
+    background: rgba(252, 249, 244, 0.55);
+    border: 1px solid rgba(214, 197, 179, 0.7);
+    backdrop-filter: blur(64px) saturate(180%);
+    -webkit-backdrop-filter: blur(64px) saturate(180%);
+    box-shadow: 0 10px 15px -3px rgba(24, 24, 27, 0.05);
+  }
+
+  /* Warm decorative orbs behind the page content */
+  .orb {
+    position: fixed;
+    pointer-events: none;
+    filter: blur(80px) saturate(160%);
+  }
+  .orb-1 {
+    background: radial-gradient(50% 50% at 50% 50%, #e7b98a 0%, transparent 70%);
+    width: 500px;
+    height: 500px;
+    top: -100px;
+    right: -100px;
+    opacity: 0.32;
+  }
+  .orb-2 {
+    background: radial-gradient(50% 50% at 50% 50%, #c97a53 0%, transparent 70%);
+    width: 560px;
+    height: 560px;
+    bottom: -100px;
+    left: -100px;
+    opacity: 0.3;
+  }
+  .orb-3 {
+    background: radial-gradient(50% 50% at 50% 100%, #d6c7b2 0%, transparent 70%);
+    width: 380px;
+    height: 380px;
+    top: 15%;
+    right: 35%;
+    opacity: 0.32;
+  }
+}
+
+/* Transparent portrait: fade the bottom edge so the cut-out settles into the page */
+.portrait-blend {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Hobby doodles: a soft, continuous bob while the card is hovered */
+@keyframes hobby-doodle-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-4deg) scale(1.06);
+  }
+}
+
+.group:hover .hobby-doodle {
+  animation: hobby-doodle-bob 1.6s ease-in-out infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
