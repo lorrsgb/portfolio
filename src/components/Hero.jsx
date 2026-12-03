@@ -93,12 +93,12 @@ export function Hero({ showPlaneDoodle = false, planeDoodleAngle = -12 }) {
             </svg>
           </span>
 
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-normal tracking-tight text-heading">
-            <span className="italic text-[#A66E4E]">Hi</span>
-            {' I\'m '}
-            {words.length ? (
-              <>
-                <span className="relative inline-block">
+          <h1 className="text-[clamp(1.5rem,3.2vw,3rem)] leading-tight font-serif font-normal tracking-tight text-heading">
+            <span className="whitespace-nowrap">
+              <span className="italic text-[#A66E4E]">Hi</span>
+              {', I\'m '}
+              {words.length ? (
+                <span className="relative inline-block whitespace-nowrap">
                   <svg
                     className="absolute left-0 -top-8 h-7 w-full text-primary/70 pointer-events-none"
                     viewBox="0 0 100 14"
@@ -118,13 +118,13 @@ export function Hero({ showPlaneDoodle = false, planeDoodleAngle = -12 }) {
                     />
                   </svg>
                   <span className="relative z-10">{words.join(' ')}</span>
-                </span>{' '}
-                <br />
-                <span className="relative z-10">{lastWord}</span>
-              </>
-            ) : (
-              lastWord
-            )}
+                </span>
+              ) : (
+                lastWord
+              )}
+            </span>
+            <br />
+            <span className="relative z-10">{lastWord}</span>
           </h1>
           <p className="text-muted font-medium text-base md:text-lg">{title}</p>
           <p className="text-muted leading-relaxed max-w-xl">{tagline}</p>
