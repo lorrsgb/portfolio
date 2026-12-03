@@ -133,7 +133,31 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
                 <HobbyDoodle title={hobby.title} />
               </div>
               <h4 className="font-semibold text-heading">{hobby.title}</h4>
-              <p className="mt-2 text-sm text-muted">{hobby.description}</p>
+              {hobby.link && (
+                <a
+                  href={hobby.link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary-dark hover:decoration-primary"
+                >
+                  {hobby.link.label}
+                  <svg
+                    className="h-3.5 w-3.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M7 17 17 7M8 7h9v9"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
+              )}
+              <p className="mt-3 text-sm text-muted">{hobby.description}</p>
             </article>
           ))}
         </div>

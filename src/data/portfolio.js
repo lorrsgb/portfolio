@@ -96,6 +96,10 @@ export const portfolioData = {
       title: 'Reading',
       description:
         'During my free time, I mostly read various novel genres from thriller, romance, horror, academia, and fantasy.',
+      link: {
+        label: 'Check out my current reads',
+        url: 'https://www.goodreads.com/user/show/183244714-sophia-lorraine',
+      },
     },
     {
       title: 'Baking',
