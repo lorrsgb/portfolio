@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import { portfolioData } from '../data/portfolio'
 import { skillIcons } from '../data/skillIcons'
 import { HobbyDoodle } from './HobbyDoodle'
+import { Sketch } from './Sketch'
 import { LightbulbDoodle, StarDoodle } from './Doodles'
 
 export function Skills({ selectedSkill, setSelectedSkill }) {
@@ -19,6 +20,12 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
       transition={{ duration: 0.5, ease: 'easeOut' }}
       className="relative scroll-mt-20 bg-tint-3 px-6 md:px-16 lg:px-24 w-full border-b border-stone-300/80 py-12 md:py-16"
     >
+      {/* Journal sketches kept strictly in the section background */}
+      <Sketch
+        src="/sketch-1.png"
+        alt="Pencil sketch of an elf with flowers in her hair"
+        className="absolute left-4 top-[12%] hidden w-36 -rotate-3 opacity-30 xl:left-8 xl:block xl:w-40"
+      />
       {/* Asterisk cluster doodle near the top-left of the section */}
       <span className="absolute top-10 left-8 pointer-events-none" aria-hidden="true">
         <svg
@@ -82,6 +89,9 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
       <h2 className="text-center font-serif text-2xl md:text-3xl font-bold text-primary">
         Skills
       </h2>
+      <p className="mt-2 text-center text-sm uppercase tracking-[0.18em] text-muted">
+        Tech Stack
+      </p>
       <div className="mt-10 space-y-8 text-center">
         {skills.map((group) => (
           <div key={group.group}>
@@ -115,7 +125,13 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
         ))}
       </div>
 
-      <div className="mt-12 sm:mt-14 text-center">
+      <div className="relative mt-12 sm:mt-14 text-center">
+        {/* Journal sketch kept in the Hobbies background */}
+        <Sketch
+          src="/sketch-3.png"
+          alt="Ink sketch of a black cat beside a lily"
+          className="absolute -top-10 right-0 hidden w-28 -rotate-2 opacity-25 xl:block xl:w-32"
+        />
         <h3 className="text-xl md:text-2xl font-bold text-primary inline-flex items-center gap-2">
           Hobbies
           <StarDoodle className="w-4 h-4" />

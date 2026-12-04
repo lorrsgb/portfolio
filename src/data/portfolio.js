@@ -109,7 +109,7 @@ export const portfolioData = {
     {
       title: 'Journaling',
       description:
-        'This hobby keeps my mind organized. I do both scrap journaling and simply writing my feelings.',
+        'This hobby keeps my mind organized. I do both scrap journaling and simply writing my feelings. Some of the sketches in this website are from my journal :)',
     },
   ],
 

@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { portfolioData } from '../data/portfolio'
 import { ProjectCard } from './ProjectCard'
 import { ProjectModal } from './ProjectModal'
+import { Sketch } from './Sketch'
 import { MagnifierDoodle } from './Doodles'
 
 export function Projects({ selectedSkill = null }) {
@@ -21,6 +22,12 @@ export function Projects({ selectedSkill = null }) {
       transition={{ duration: 0.5, ease: 'easeOut' }}
       className="relative scroll-mt-20 bg-tint-2 w-full border-b border-stone-300/80 py-12 md:py-16"
     >
+      {/* Journal sketch kept in the section background */}
+      <Sketch
+        src="/sketch-2.png"
+        alt="Pencil sketch of an archer drawing a bow"
+        className="absolute right-0 top-1/2 hidden w-24 -translate-y-1/2 rotate-2 opacity-40 lg:block xl:right-8 xl:w-40"
+      />
       {/* Subtle botanical leaf sprig doodle near the header */}
       <span className="absolute top-10 left-28 pointer-events-none" aria-hidden="true">
         <svg

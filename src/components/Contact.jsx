@@ -37,7 +37,7 @@ export function Contact() {
       initial={{ opacity: 0, y: 24 }}
       animate={isInView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="relative scroll-mt-20 bg-tint-3 w-full border-b border-stone-300/80 py-12 md:py-16"
+      className="relative scroll-mt-20 bg-tint-4 w-full border-b border-stone-300/80 py-12 md:py-16"
     >
       <div className="relative px-6 md:px-16 lg:px-24 space-y-6">
         <div className="relative">
@@ -107,7 +107,7 @@ export function Contact() {
         <button
           type="button"
           onClick={handleCopy}
-          className="px-6 py-3 rounded-xl bg-primary text-white font-semibold active:scale-95 hover:bg-primary-dark transition-colors transition-transform"
+          className="px-4 py-2 rounded-full bg-primary text-white text-sm font-semibold active:scale-95 hover:bg-primary-dark transition-colors transition-transform"
         >
           {copied ? buttonLabelCopied : buttonLabel}
         </button>
@@ -146,6 +146,10 @@ export function Contact() {
             </motion.a>
           ))}
         </div>
+
+        <p className="pt-2 pb-1 text-center text-xs md:text-sm text-muted/80">
+          © 2026 Sophia Lorraine Banting. Built with purpose.
+        </p>
       </div>
     </motion.section>
   )

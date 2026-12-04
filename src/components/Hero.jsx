@@ -31,23 +31,6 @@ export function Hero({ showPlaneDoodle = false, planeDoodleAngle = -12 }) {
     >
       <div className="relative grid gap-10 md:grid-cols-2 md:items-center">
         <div className="relative text-center md:text-left space-y-4">
-          {/* Small 4-point sparkle near the top-left of the Hero text */}
-          <span className="absolute top-10 left-8 pointer-events-none" aria-hidden="true">
-            <svg
-              className="w-8 h-8"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#A66E4E"
-              strokeWidth="1.5"
-              opacity="0.35"
-            >
-              <path
-                d="M12 2 L14.5 8.5 L21 9.5 L15.5 13.5 L17.5 21 L12 16.5 L6.5 21 L8.5 13.5 L3 9.5 L9.5 8.5 Z"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
           {/* Small 4-point sparkle in the right margin above the heading */}
           <span className="absolute -top-4 -right-4 pointer-events-none" aria-hidden="true">
             <svg
@@ -93,41 +76,54 @@ export function Hero({ showPlaneDoodle = false, planeDoodleAngle = -12 }) {
             </svg>
           </span>
 
-          <h1 className="text-[clamp(1.5rem,3.2vw,3rem)] leading-tight font-serif font-normal tracking-tight text-heading">
-            <span className="whitespace-nowrap">
-              <span className="italic text-[#A66E4E]">Hi</span>
-              {', I\'m '}
-              {words.length ? (
-                <span className="relative inline-block whitespace-nowrap">
-                  <svg
-                    className="absolute left-0 -top-8 h-7 w-full text-primary/70 pointer-events-none"
-                    viewBox="0 0 100 14"
-                    preserveAspectRatio="none"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M1 11 Q 10 2 28 4 Q 46 6 62 3 Q 78 1 99 9"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeDasharray="6 4"
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  </svg>
-                  <span className="relative z-10">{words.join(' ')}</span>
-                </span>
-              ) : (
-                lastWord
-              )}
+          {/* Hand-drawn squiggle illustration above the name */}
+          <div
+            className="relative mx-auto -mb-5 w-56 overflow-hidden sm:w-64 md:mx-0 md:w-64 xl:ml-36 xl:w-[17.5rem]"
+            style={{ aspectRatio: '1776 / 984' }}
+            aria-hidden="true"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}squiggle.png`}
+              alt=""
+              loading="eager"
+              decoding="async"
+              draggable={false}
+              className="pointer-events-none absolute max-w-none select-none"
+              style={{
+                width: '112.613%',
+                left: '-5.18%',
+                top: '-27%',
+                transform: 'rotate(15deg)',
+              }}
+            />
+          </div>
+          <h1 className="text-[clamp(1.85rem,4vw,3.75rem)] leading-tight font-serif font-normal tracking-tight text-heading">
+            <span className="relative inline-block">
+              <span className="italic text-[#A66E4E]">Hi</span>,
+              <span className="absolute -bottom-1 left-[78%] -translate-x-1/2 pointer-events-none" aria-hidden="true">
+                <svg
+                  className="w-7 h-7"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#A66E4E"
+                  strokeWidth="1.5"
+                  opacity="0.45"
+                >
+                  <path
+                    d="M12 2 L14.5 8.5 L21 9.5 L15.5 13.5 L17.5 21 L12 16.5 L6.5 21 L8.5 13.5 L3 9.5 L9.5 8.5 Z"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
             </span>
+            {' I\'m '}
+            {words.length ? words.join(' ') : lastWord}
             <br />
-            <span className="relative z-10">{lastWord}</span>
+            <span>{lastWord}</span>
           </h1>
-          <p className="text-muted font-medium text-base md:text-lg">{title}</p>
-          <p className="text-muted leading-relaxed max-w-xl">{tagline}</p>
+          <p className="text-muted font-medium text-[1.3rem] md:text-[1.45rem]">{title}</p>
+          <p className="text-muted leading-relaxed max-w-2xl text-[1.15rem] md:text-[1.3rem]">{tagline}</p>
           <span className="absolute bottom-0 right-0 hidden lg:block pointer-events-none" aria-hidden="true">
             <CoffeeDoodle className="w-9 h-9" />
           </span>
