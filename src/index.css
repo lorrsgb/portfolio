@@ -29,11 +29,37 @@
 :root {
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cfilter id='mottle'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23grain)' opacity='0.55'/%3E%3Crect width='280' height='280' filter='url(%23mottle)' opacity='0.16'/%3E%3C/svg%3E");
   --paper-fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.35' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35 0.008' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23v)' opacity='0.2'/%3E%3Crect width='280' height='280' filter='url(%23h)' opacity='0.2'/%3E%3C/svg%3E");
+  /* Crumpled-then-flattened sheet: soft noise lit from one side so the
+     creases catch light and shadow like real unfolded paper. Kept at low
+     opacity so the copy on top stays crisp. */
+  --paper-crumple: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='crumple' x='0' y='0' width='600' height='600' filterUnits='userSpaceOnUse'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.026 0.032' numOctaves='5' seed='7' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23ffffff' surfaceScale='8' diffuseConstant='1.1'%3E%3CfeDistantLight azimuth='225' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23crumple)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
-/* Home only: a subtly folded sheet with a few creases and paper grain. */
+/* Paper texture for every section (restored from the earlier pass). */
+main > section {
+  background-image:
+    repeating-linear-gradient(
+      112deg,
+      rgba(112, 83, 58, 0.032) 0 1px,
+      transparent 1px 9px
+    ),
+    repeating-linear-gradient(
+      18deg,
+      rgba(255, 255, 255, 0.045) 0 1px,
+      transparent 1px 15px
+    ),
+    var(--paper-fibers),
+    var(--paper-grain);
+  background-size: auto, auto, 280px 280px, 280px 280px;
+  background-repeat: repeat;
+  background-blend-mode: multiply, screen, soft-light, soft-light;
+}
+
+/* Home only: an opened-out crumpled sheet — broad folds, fine rustle and
+   paper grain, all kept faint so the hero copy stays readable. */
 #home {
   background-image:
+    var(--paper-crumple),
     linear-gradient(
       118deg,
       rgba(255, 255, 255, 0.05) 0%,
@@ -72,9 +98,9 @@
     ),
     var(--paper-fibers),
     var(--paper-grain);
-  background-size: auto, auto, auto, auto, auto, 280px 280px, 280px 280px;
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
-  background-blend-mode: soft-light, normal, normal, normal, normal, soft-light, soft-light;
+  background-size: 600px 600px, auto, auto, auto, auto, auto, 280px 280px, 280px 280px;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+  background-blend-mode: overlay, soft-light, normal, normal, normal, normal, soft-light, soft-light;
 }
 
 @layer components {
@@ -82,8 +108,8 @@
   .glass {
     background: var(--color-card);
     border: 1px solid var(--color-card-border);
-    backdrop-filter: blur(64px) saturate(180%);
     -webkit-backdrop-filter: blur(64px) saturate(180%);
+    backdrop-filter: blur(64px) saturate(180%);
     box-shadow: 0 10px 15px -3px rgba(31, 28, 24, 0.05);
     position: relative;
   }
@@ -97,28 +123,32 @@
     pointer-events: none;
   }
 
-  /* Sticky navbar: clear frosted glass with a bright edge and soft depth. */
+  /* Sticky navbar: clear frosted glass with a bright edge and soft depth.
+     The vendor prefix must come first — the CSS minifier keeps the last of
+     two identical declarations, and keeping only `-webkit-` broke the frost
+     in Chrome/Edge/Firefox. */
   .glass-sticky {
     background:
       linear-gradient(
         115deg,
-        rgba(255, 255, 255, 0.3) 0%,
-        rgba(255, 255, 255, 0.04) 30%,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.05) 34%,
         transparent 60%,
-        rgba(255, 255, 255, 0.1) 100%
+        rgba(255, 255, 255, 0.16) 100%
       ),
       linear-gradient(
         180deg,
-        rgba(255, 252, 247, 0.38) 0%,
-        rgba(247, 241, 233, 0.16) 100%
+        rgba(255, 252, 247, 0.34) 0%,
+        rgba(247, 241, 233, 0.14) 100%
       );
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-bottom-color: rgba(166, 110, 78, 0.35);
-    backdrop-filter: blur(32px) saturate(190%) brightness(1.06);
-    -webkit-backdrop-filter: blur(32px) saturate(190%) brightness(1.06);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-bottom-color: rgba(166, 110, 78, 0.42);
+    -webkit-backdrop-filter: blur(26px) saturate(200%);
+    backdrop-filter: blur(26px) saturate(200%);
     box-shadow:
-      0 16px 40px -22px rgba(58, 40, 26, 0.42),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      0 18px 44px -22px rgba(58, 40, 26, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 rgba(166, 110, 78, 0.12);
   }
 
   /* Warm decorative orbs behind the page content */
