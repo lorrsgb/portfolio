@@ -26,7 +26,7 @@ export function Projects({ selectedSkill = null }) {
       <Sketch
         src="/sketch-2.png"
         alt="Pencil sketch of an archer drawing a bow"
-        className="absolute right-0 top-1/2 hidden w-24 -translate-y-1/2 rotate-2 opacity-40 lg:block xl:right-8 xl:w-40"
+        className="absolute right-1 top-1/2 hidden w-24 -translate-y-1/2 rotate-2 opacity-40 lg:block xl:right-8 xl:w-40"
       />
       {/* Subtle botanical leaf sprig doodle near the header */}
       <span className="absolute top-10 left-28 pointer-events-none" aria-hidden="true">

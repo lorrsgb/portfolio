@@ -4,7 +4,7 @@ import { portfolioData } from '../data/portfolio'
 
 const LINKS = [
   { href: '#home', label: 'Home' },
-  { href: '#education', label: 'Education' },
+  { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
   { href: '#skills', label: 'Skills' },
   { href: '#contact', label: 'Contact' },
@@ -68,14 +68,17 @@ export function Nav() {
       className="relative sticky top-0 z-50 glass-sticky px-6 md:px-16 lg:px-24 py-4"
     >
       <nav className="flex items-center justify-between gap-4">
-        <a href="#home" className="flex items-center gap-2.5 font-semibold text-lg text-heading">
+        <a
+          href="#home"
+          className="flex shrink-0 items-center gap-2.5 font-semibold text-lg text-heading max-[389px]:text-[0.85rem]"
+        >
           <img
             src={`${import.meta.env.BASE_URL}favicon.png?v=3`}
             alt=""
             aria-hidden="true"
             className="h-8 w-auto shrink-0"
           />
-          <span>{portfolioData.hero.name}</span>
+          <span className="whitespace-nowrap">{portfolioData.hero.name}</span>
         </a>
 
         <ul className="hidden md:flex items-center gap-1">

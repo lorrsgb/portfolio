@@ -1,15 +1,86 @@
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
+import { useRef, useState } from 'react'
 import { portfolioData } from '../data/portfolio'
 import { skillIcons } from '../data/skillIcons'
-import { HobbyDoodle } from './HobbyDoodle'
 import { Sketch } from './Sketch'
 import { LightbulbDoodle, StarDoodle } from './Doodles'
+
+// The three slices of the semicircle wheel. Frontend sits on the left,
+// Backend at the crest, and Tools on the right.
+const WHEEL_SECTORS = {
+  Frontend: {
+    path: 'M200 200 L22 200 A178 178 0 0 1 111 45.8 Z',
+    label: { x: 100, y: 144 },
+  },
+  Backend: {
+    path: 'M200 200 L111 45.8 A178 178 0 0 1 289 45.8 Z',
+    label: { x: 200, y: 90 },
+  },
+  Tools: {
+    path: 'M200 200 L289 45.8 A178 178 0 0 1 378 200 Z',
+    label: { x: 300, y: 144 },
+  },
+}
+
+const fadeTransition = { duration: 0.32, ease: [0.22, 1, 0.36, 1] }
+
+function Chevron({ direction = 'right', className = 'h-4 w-4' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={direction === 'right' ? 'M9 5l7 7-7 7' : 'M15 5l-7 7 7 7'} />
+    </svg>
+  )
+}
 
 export function Skills({ selectedSkill, setSelectedSkill }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, threshold: 0 })
   const { skills } = portfolioData
+
+  // 'wheel' is the default map-style entry point, 'map' is a single
+  // category constellation, and 'summary' is the original pill list.
+  const [view, setView] = useState('wheel')
+  const [activeCategory, setActiveCategory] = useState(null)
+  const [hoveredCategory, setHoveredCategory] = useState(null)
+
+  const activeGroup = skills.find((group) => group.group === activeCategory)
+  const activeSkills = activeGroup?.skills ?? []
+
+  const openCategory = (category) => {
+    setActiveCategory(category)
+    setView('map')
+    setHoveredCategory(null)
+  }
+
+  const backToWheel = () => {
+    setView('wheel')
+    setActiveCategory(null)
+  }
+
+  const handleTechStack = () => {
+    if (view === 'map') {
+      backToWheel()
+      return
+    }
+    if (view === 'summary') {
+      setView('wheel')
+      return
+    }
+    setView('summary')
+  }
+
+  const toggleSkill = (skill) => {
+    setSelectedSkill?.((prev) => (prev === skill ? null : skill))
+  }
 
   return (
     <motion.section
@@ -70,7 +141,7 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
         </svg>
       </span>
       {/* Fountain-pen / pencil sketch icon doodle near the bottom center */}
-      <span className="absolute bottom-8 left-1/2 -translate-x-1/2 pointer-events-none" aria-hidden="true">
+      <span className="absolute bottom-2 left-1/2 -translate-x-1/2 pointer-events-none" aria-hidden="true">
         <svg
           className="w-9 h-9"
           viewBox="0 0 24 24"
@@ -89,95 +160,383 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
       <h2 className="text-center font-serif text-2xl md:text-3xl font-bold text-primary">
         Skills
       </h2>
-      <p className="mt-2 text-center text-sm uppercase tracking-[0.18em] text-muted">
-        Tech Stack
-      </p>
-      <div className="mt-10 space-y-8 text-center">
-        {skills.map((group) => (
-          <div key={group.group}>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-muted mb-3">
-              {group.group}
-            </h3>
-            <div className="flex flex-wrap justify-center gap-2">
-              {group.skills.map((skill) => {
+      <button
+        type="button"
+        onClick={handleTechStack}
+        aria-label="Switch between the tech stack summary and the skill categories"
+        title={
+          view === 'summary'
+            ? 'Show the skill categories'
+            : view === 'map'
+              ? 'Back to the skill categories'
+              : 'Show the full tech stack'
+        }
+        className="group mx-auto mt-2 flex items-center justify-center gap-1.5 rounded-full px-3 py-1 text-sm uppercase tracking-[0.18em] text-muted transition-colors duration-300 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      >
+        <span className="relative">
+          Tech Stack
+          <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-primary/60 transition-transform duration-300 group-hover:scale-x-100" />
+        </span>
+        <svg
+          className={`h-3 w-3 transition-transform duration-300 ${
+            view === 'summary' ? 'rotate-180' : ''
+          }`}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+
+      <AnimatePresence initial={false} mode="wait">
+        {view === 'wheel' && (
+          <motion.div
+            key="wheel"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={fadeTransition}
+          >
+            <div className="relative mx-auto mt-8 w-full max-w-[640px]" style={{ perspective: '1600px' }}>
+              {/* Soft grounding shadow */}
+              <div
+                className="pointer-events-none absolute inset-x-14 bottom-1 h-10 rounded-[50%] bg-[#7a4a2c]/20 blur-2xl"
+                aria-hidden="true"
+              />
+
+              <div
+                className="relative origin-bottom"
+                style={{
+                  transform: 'rotateX(18deg)',
+                  transformStyle: 'preserve-3d',
+                  filter: 'drop-shadow(0 22px 26px rgba(75, 47, 30, 0.22))',
+                }}
+              >
+                <svg
+                  viewBox="0 0 400 220"
+                  className="w-full overflow-visible"
+                  role="group"
+                  aria-label="Skill categories wheel"
+                >
+                  <defs>
+                    <radialGradient id="wheelFace" cx="50%" cy="92%" r="85%">
+                      <stop offset="0%" stopColor="#fffdf9" stopOpacity="0.98" />
+                      <stop offset="58%" stopColor="#f1e6d8" stopOpacity="0.92" />
+                      <stop offset="100%" stopColor="#d8c0a6" stopOpacity="0.82" />
+                    </radialGradient>
+                    <linearGradient id="wheelIdle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#fffdf9" stopOpacity="0.78" />
+                      <stop offset="100%" stopColor="#e8d9c7" stopOpacity="0.32" />
+                    </linearGradient>
+                    <linearGradient id="wheelActive" x1="0" y1="0" x2="0.2" y2="1">
+                      <stop offset="0%" stopColor="#d4966f" stopOpacity="0.5" />
+                      <stop offset="55%" stopColor="#b56c43" stopOpacity="0.45" />
+                      <stop offset="100%" stopColor="#9e542e" stopOpacity="0.62" />
+                    </linearGradient>
+                    <linearGradient id="wheelRim" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#f7e9d9" stopOpacity="0.9" />
+                      <stop offset="100%" stopColor="#b9835f" stopOpacity="0.6" />
+                    </linearGradient>
+                  </defs>
+
+                  {/* Extruded back edge for physical depth */}
+                  <g transform="translate(0 14)" opacity="0.42" aria-hidden="true">
+                    <path d="M200 200 L22 200 A178 178 0 0 1 378 200 Z" fill="#83553a" />
+                  </g>
+
+                  {/* Wheel face and quiet drafting marks */}
+                  <path
+                    d="M200 200 L22 200 A178 178 0 0 1 378 200 Z"
+                    fill="url(#wheelFace)"
+                    stroke="none"
+                  />
+                  <circle
+                    cx="200"
+                    cy="200"
+                    r="120"
+                    fill="none"
+                    stroke="#A66E4E"
+                    strokeWidth="1"
+                    strokeDasharray="2 7"
+                    opacity="0.2"
+                  />
+
+                  {skills.map((group) => {
+                    const sector = WHEEL_SECTORS[group.group]
+                    if (!sector) return null
+                    const isActive = hoveredCategory === group.group
+                    const isDimmed = hoveredCategory !== null && !isActive
+
+                    return (
+                      <g
+                        key={group.group}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Explore ${group.group} skills`}
+                        onClick={() => openCategory(group.group)}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault()
+                            openCategory(group.group)
+                          }
+                        }}
+                        onMouseEnter={() => setHoveredCategory(group.group)}
+                        onMouseLeave={() => setHoveredCategory(null)}
+                        onFocus={() => setHoveredCategory(group.group)}
+                        onBlur={() => setHoveredCategory(null)}
+                        className="cursor-pointer outline-none"
+                        style={{
+                          opacity: isDimmed ? 0.4 : 1,
+                          filter: isDimmed ? 'blur(1.6px)' : 'none',
+                          transition: 'opacity 300ms ease, filter 300ms ease',
+                        }}
+                      >
+                        <path
+                          d={sector.path}
+                          fill={isActive ? 'url(#wheelActive)' : 'url(#wheelIdle)'}
+                          stroke={isActive ? '#9e542e' : 'rgba(166,110,78,0.4)'}
+                          strokeWidth={isActive ? 2.2 : 1.3}
+                          strokeLinejoin="round"
+                          style={{ transition: 'fill 300ms ease, stroke 300ms ease' }}
+                        />
+                        <text
+                          x={sector.label.x}
+                          y={sector.label.y}
+                          textAnchor="middle"
+                          fill={isActive ? '#8a4525' : '#575048'}
+                          fontFamily="'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, sans-serif"
+                          fontSize="15"
+                          fontWeight="700"
+                          letterSpacing="1.2"
+                          style={{ transition: 'fill 300ms ease' }}
+                        >
+                          {group.group.toUpperCase()}
+                        </text>
+                      </g>
+                    )
+                  })}
+
+                  {/* Crisp rim and a soft glass highlight over the slices */}
+                  <path
+                    d="M22 200 A178 178 0 0 1 378 200"
+                    fill="none"
+                    stroke="url(#wheelRim)"
+                    strokeWidth="2"
+                    opacity="0.8"
+                    className="pointer-events-none"
+                  />
+                  <path
+                    d="M62 161 A142 142 0 0 1 338 161"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.65)"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    opacity="0.45"
+                    className="pointer-events-none"
+                  />
+                  <line
+                    x1="22"
+                    y1="200"
+                    x2="378"
+                    y2="200"
+                    stroke="#A66E4E"
+                    strokeWidth="1.2"
+                    opacity="0.35"
+                    className="pointer-events-none"
+                  />
+                  <circle
+                    cx="200"
+                    cy="200"
+                    r="11"
+                    fill="#f5f1eb"
+                    stroke="#A66E4E"
+                    strokeWidth="1.2"
+                    opacity="0.9"
+                    className="pointer-events-none"
+                  />
+                  <path
+                    d="M200 191 l2.2 6.8 6.8 2.2 -6.8 2.2 -2.2 6.8 -2.2 -6.8 -6.8 -2.2 6.8 -2.2z"
+                    fill="#9e542e"
+                    opacity="0.55"
+                    className="pointer-events-none"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <p className="mt-6 text-center text-base md:text-lg font-semibold uppercase tracking-[0.24em] text-muted/90">
+              Explore my Skills
+            </p>
+          </motion.div>
+        )}
+
+        {view === 'map' && activeGroup && (
+          <motion.div
+            key="map"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={fadeTransition}
+          >
+            <div className="mx-auto mt-6 flex max-w-[540px] items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={backToWheel}
+                aria-label="Back to skill categories"
+                className="flex h-9 w-9 items-center justify-center rounded-full glass border border-primary/30 text-primary transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45"
+              >
+                <Chevron direction="left" />
+              </button>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted">
+                {activeGroup.group === 'Tools' ? 'Tools and Software' : `${activeGroup.group} Skills`}
+              </p>
+              <span className="h-9 w-9" aria-hidden="true" />
+            </div>
+
+            <div className="relative mx-auto mt-3 aspect-square w-full max-w-[540px]">
+              <svg
+                className="absolute inset-0 h-full w-full"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="35"
+                  fill="none"
+                  stroke="#A66E4E"
+                  strokeOpacity="0.16"
+                  strokeDasharray="0.6 2.6"
+                  strokeWidth="1"
+                  vectorEffect="non-scaling-stroke"
+                />
+                {activeSkills.map((skill, index) => {
+                  const angle = (-90 + (360 / activeSkills.length) * index) * (Math.PI / 180)
+                  const x = 50 + 35 * Math.cos(angle)
+                  const y = 50 + 35 * Math.sin(angle)
+
+                  return (
+                    <line
+                      key={skill}
+                      x1="50"
+                      y1="50"
+                      x2={x}
+                      y2={y}
+                      stroke="#A66E4E"
+                      strokeOpacity="0.28"
+                      strokeDasharray="2 3"
+                      strokeWidth="1"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  )
+                })}
+              </svg>
+
+              {/* Category hub at the center of the constellation */}
+              <div className="absolute left-1/2 top-1/2 z-10 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full glass border border-primary/35 text-center shadow-lg shadow-primary/10 md:h-28 md:w-28">
+                <StarDoodle className="absolute top-3 h-4 w-4 md:top-4" />
+                <span className="px-3 font-serif text-base font-bold leading-tight text-primary md:text-lg">
+                  {activeGroup.group}
+                </span>
+              </div>
+
+              {activeSkills.map((skill, index) => {
+                const angle = (-90 + (360 / activeSkills.length) * index) * (Math.PI / 180)
+                const x = 50 + 35 * Math.cos(angle)
+                const y = 50 + 35 * Math.sin(angle)
                 const isSelected = selectedSkill === skill
+
                 return (
-                  <span
+                  <div
                     key={skill}
-                    onClick={() => setSelectedSkill?.((prev) => (prev === skill ? null : skill))}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full glass cursor-pointer text-sm text-muted transition-all duration-300 ${
-                      isSelected
-                        ? 'bg-primary/10 border border-primary/40 font-semibold text-primary'
-                        : 'hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/15 hover:border-primary/40'
-                    }`}
+                    className="absolute z-20 -translate-x-1/2 -translate-y-1/2"
+                    style={{ left: `${x}%`, top: `${y}%` }}
                   >
-                    {skillIcons[skill] && (
-                      <span className="text-primary/80" aria-hidden="true">
-                        {skillIcons[skill]}
-                      </span>
-                    )}
-                    <span>{skill}</span>
-                  </span>
+                    <motion.button
+                      type="button"
+                      onClick={() => toggleSkill(skill)}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{
+                        delay: 0.06 + index * 0.045,
+                        duration: 0.35,
+                        ease: 'easeOut',
+                      }}
+                      whileHover={{ y: -3 }}
+                      whileTap={{ scale: 0.95 }}
+                      aria-pressed={isSelected}
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full glass px-3 py-1.5 text-[11px] text-muted transition-colors duration-300 md:px-4 md:py-2 md:text-sm ${
+                        isSelected
+                          ? 'border border-primary/50 bg-primary/10 font-semibold text-primary'
+                          : 'hover:border-primary/40 hover:shadow-lg hover:shadow-primary/15'
+                      }`}
+                    >
+                      {skillIcons[skill] && (
+                        <span className="text-primary/80" aria-hidden="true">
+                          {skillIcons[skill]}
+                        </span>
+                      )}
+                      <span>{skill}</span>
+                    </motion.button>
+                  </div>
                 )
               })}
             </div>
-          </div>
-        ))}
-      </div>
 
-      <div className="relative mt-12 sm:mt-14 text-center">
-        {/* Journal sketch kept in the Hobbies background */}
-        <Sketch
-          src="/sketch-3.png"
-          alt="Ink sketch of a black cat beside a lily"
-          className="absolute -top-10 right-0 hidden w-28 -rotate-2 opacity-25 xl:block xl:w-32"
-        />
-        <h3 className="text-xl md:text-2xl font-bold text-primary inline-flex items-center gap-2">
-          Hobbies
-          <StarDoodle className="w-4 h-4" />
-        </h3>
-        <p className="mt-3 text-muted max-w-xl mx-auto">
-          Things I enjoy doing when I&rsquo;m not building.
-        </p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {portfolioData.hobbies.map((hobby) => (
-            <article
-              key={hobby.title}
-              className="group glass rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/15"
-            >
-              <div className="hobby-doodle mx-auto mb-4 flex h-16 w-16 items-center justify-center text-[#A66E4E] opacity-80 transition-opacity duration-300 group-hover:opacity-100">
-                <HobbyDoodle title={hobby.title} />
+            <p className="mt-4 text-center text-xs text-muted/80">
+              Click a skill to highlight the projects that use it.
+            </p>
+          </motion.div>
+        )}
+
+        {view === 'summary' && (
+          <motion.div
+            key="summary"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={fadeTransition}
+            className="mt-10 space-y-8 text-center"
+          >
+            {skills.map((group) => (
+              <div key={group.group}>
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-muted mb-3">
+                  {group.group}
+                </h3>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {group.skills.map((skill) => {
+                    const isSelected = selectedSkill === skill
+                    return (
+                      <span
+                        key={skill}
+                        onClick={() => toggleSkill(skill)}
+                        className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full glass cursor-pointer text-sm text-muted transition-all duration-300 ${
+                          isSelected
+                            ? 'bg-primary/10 border border-primary/40 font-semibold text-primary'
+                            : 'hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/15 hover:border-primary/40'
+                        }`}
+                      >
+                        {skillIcons[skill] && (
+                          <span className="text-primary/80" aria-hidden="true">
+                            {skillIcons[skill]}
+                          </span>
+                        )}
+                        <span>{skill}</span>
+                      </span>
+                    )
+                  })}
+                </div>
               </div>
-              <h4 className="font-semibold text-heading">{hobby.title}</h4>
-              {hobby.link && (
-                <a
-                  href={hobby.link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary-dark hover:decoration-primary"
-                >
-                  {hobby.link.label}
-                  <svg
-                    className="h-3.5 w-3.5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M7 17 17 7M8 7h9v9"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </a>
-              )}
-              <p className="mt-3 text-sm text-muted">{hobby.description}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.section>
   )
 }

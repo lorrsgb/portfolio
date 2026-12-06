@@ -27,7 +27,7 @@ export function Hero({ showPlaneDoodle = false, planeDoodleAngle = -12 }) {
       initial={{ opacity: 0, y: 24 }}
       animate={isInView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="scroll-mt-20 bg-tint-1 w-full border-b border-stone-300/80 px-6 md:px-16 lg:px-24 py-14 md:py-24"
+      className="scroll-mt-20 bg-tint-1 w-full overflow-x-clip border-b border-stone-300/80 px-6 md:px-16 lg:px-24 py-14 md:py-24"
     >
       <div className="relative grid gap-10 md:grid-cols-2 md:items-center">
         <div className="relative text-center md:text-left space-y-4">
@@ -76,54 +76,95 @@ export function Hero({ showPlaneDoodle = false, planeDoodleAngle = -12 }) {
             </svg>
           </span>
 
-          {/* Hand-drawn squiggle illustration above the name */}
+          {/* Reserves the original vertical rhythm now that the line art is anchored to the name */}
           <div
-            className="relative mx-auto -mb-5 w-56 overflow-hidden sm:w-64 md:mx-0 md:w-64 xl:ml-36 xl:w-[17.5rem]"
+            className="mx-auto -mb-5 w-[13.3rem] sm:w-[15.2rem] md:mx-0 md:w-[15.2rem] xl:ml-36 xl:w-[16.625rem]"
             style={{ aspectRatio: '1776 / 984' }}
             aria-hidden="true"
-          >
-            <img
-              src={`${import.meta.env.BASE_URL}squiggle.png`}
-              alt=""
-              loading="eager"
-              decoding="async"
-              draggable={false}
-              className="pointer-events-none absolute max-w-none select-none"
-              style={{
-                width: '112.613%',
-                left: '-5.18%',
-                top: '-27%',
-                transform: 'rotate(15deg)',
-              }}
-            />
-          </div>
-          <h1 className="text-[clamp(1.85rem,4vw,3.75rem)] leading-tight font-serif font-normal tracking-tight text-heading">
+          />
+          <h1 className="text-[clamp(1.85rem,3.8vw,3.75rem)] max-[359px]:text-[1.78rem] leading-tight font-serif font-normal tracking-tight text-heading">
             <span className="relative inline-block">
-              <span className="italic text-[#A66E4E]">Hi</span>,
-              <span className="absolute -bottom-1 left-[78%] -translate-x-1/2 pointer-events-none" aria-hidden="true">
-                <svg
-                  className="w-7 h-7"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#A66E4E"
-                  strokeWidth="1.5"
-                  opacity="0.45"
-                >
-                  <path
-                    d="M12 2 L14.5 8.5 L21 9.5 L15.5 13.5 L17.5 21 L12 16.5 L6.5 21 L8.5 13.5 L3 9.5 L9.5 8.5 Z"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+              <span className="relative inline-block">
+                <span className="italic text-[#A66E4E]">Hi</span>,
+                <span className="absolute -bottom-1 left-[78%] -translate-x-1/2 pointer-events-none" aria-hidden="true">
+                  <svg
+                    className="w-7 h-7"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#A66E4E"
+                    strokeWidth="1.5"
+                    opacity="0.45"
+                  >
+                    <path
+                      d="M12 2 L14.5 8.5 L21 9.5 L15.5 13.5 L17.5 21 L12 16.5 L6.5 21 L8.5 13.5 L3 9.5 L9.5 8.5 Z"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              </span>
+              {' I\'m '}
+              {words.length ? words.join(' ') : lastWord}
+              <span
+                className="pointer-events-none absolute left-[20%] w-[80%]"
+                style={{ aspectRatio: '1300 / 576', bottom: 'calc(100% - 0.125em)' }}
+                aria-hidden="true"
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}squiggle.png`}
+                  alt=""
+                  loading="eager"
+                  decoding="async"
+                  draggable={false}
+                  className="pointer-events-none absolute max-w-none select-none"
+                  style={{
+                    width: '153.846%',
+                    left: '-29.538%',
+                    top: '-9.028%',
+                    transform: 'rotate(-6deg)',
+                  }}
+                />
               </span>
             </span>
-            {' I\'m '}
-            {words.length ? words.join(' ') : lastWord}
             <br />
             <span>{lastWord}</span>
           </h1>
-          <p className="text-muted font-medium text-[1.3rem] md:text-[1.45rem]">{title}</p>
-          <p className="text-muted leading-relaxed max-w-2xl text-[1.15rem] md:text-[1.3rem]">{tagline}</p>
+          <div
+            className="flex flex-col items-center gap-1 md:items-start"
+            style={{ marginTop: '0.35rem' }}
+          >
+            <p className="text-muted font-medium text-[1.04rem] md:text-[1.16rem]">{title}</p>
+            <p className="text-muted leading-relaxed max-w-2xl text-[0.92rem] md:text-[1.04rem]">
+              {tagline}
+            </p>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#3b2a1f] px-5 py-2.5 text-sm font-semibold text-[#f5f1eb] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2b1d14] hover:shadow-lg hover:shadow-[#3b2a1f]/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2a1f]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-tint-1"
+              >
+                View my work
+                <svg
+                  className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+              <a
+                href="#about"
+                className="inline-flex items-center rounded-full border border-[#3b2a1f]/80 bg-[#fbf8f3]/90 px-5 py-2.5 text-sm font-semibold text-[#3b2a1f] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-lg hover:shadow-[#3b2a1f]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3b2a1f]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tint-1"
+              >
+                About me
+              </a>
+            </div>
+          </div>
           <span className="absolute bottom-0 right-0 hidden lg:block pointer-events-none" aria-hidden="true">
             <CoffeeDoodle className="w-9 h-9" />
           </span>
