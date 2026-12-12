@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useInView } from 'framer-motion'
+import { motion, useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { portfolioData } from '../data/portfolio'
 import { SmartImage } from './SmartImage'
@@ -44,12 +44,6 @@ function Chevron({ direction = 'right', className = 'h-4 w-4' }) {
 }
 
 const pageTransition = { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
-
-const pageVariants = {
-  enter: (direction) => ({ opacity: 0, x: direction > 0 ? 80 : -80 }),
-  center: { opacity: 1, x: 0 },
-  exit: (direction) => ({ opacity: 0, x: direction > 0 ? -80 : 80 }),
-}
 
 function HobbyCard({
   hobby,
@@ -137,12 +131,10 @@ export function About() {
   const hobbies = portfolioData.hobbies
 
   const [page, setPage] = useState('education')
-  const [direction, setDirection] = useState(1)
   const [focusedHobby, setFocusedHobby] = useState(null)
 
   const showPage = (next) => {
     if (next === page) return
-    setDirection(next === 'hobbies' ? 1 : -1)
     setPage(next)
     setFocusedHobby(null)
   }
@@ -196,20 +188,16 @@ export function About() {
             </span>
           </div>
 
-          <div className="relative mt-6">
-            <AnimatePresence initial={false} mode="wait" custom={direction}>
-              {page === 'education' ? (
-                <motion.div
-                  key="education"
-                  custom={direction}
-                  variants={pageVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={pageTransition}
-                >
-                  <div className="relative">
-                    {/* Small open-book doodle near the subtitle */}
+          <div className="relative mt-6 grid">
+            <motion.div
+              animate={{ opacity: page === 'education' ? 1 : 0 }}
+              transition={pageTransition}
+              aria-hidden={page !== 'education'}
+              inert={page !== 'education'}
+              className={`col-start-1 row-start-1 ${page === 'education' ? '' : 'pointer-events-none'}`}
+            >
+              <div className="relative">
+                {/* Small open-book doodle near the subtitle */}
                     <span className="absolute -top-2 left-0 pointer-events-none" aria-hidden="true">
                       <svg
                         className="w-10 h-10"
@@ -291,17 +279,14 @@ export function About() {
                     </div>
                   </div>
                 </motion.div>
-              ) : (
-                <motion.div
-                  key="hobbies"
-                  custom={direction}
-                  variants={pageVariants}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                  transition={pageTransition}
-                >
-                  <div className="relative">
+            <motion.div
+              animate={{ opacity: page === 'hobbies' ? 1 : 0 }}
+              transition={pageTransition}
+              aria-hidden={page !== 'hobbies'}
+              inert={page !== 'hobbies'}
+              className={`col-start-1 row-start-1 ${page === 'hobbies' ? '' : 'pointer-events-none'}`}
+            >
+              <div className="relative">
                     {/* Journal sketch kept in the Hobbies background */}
                     <Sketch
                       src="/sketch-3.png"
@@ -348,7 +333,7 @@ export function About() {
                         ))}
                       </motion.div>
                     ) : (
-                      <div className="relative mx-auto mt-6 flex min-h-[30rem] max-w-4xl items-center justify-center py-28 md:mt-8 md:min-h-[26rem] md:py-10">
+                      <div className="relative mx-auto mt-6 flex min-h-[30rem] max-w-4xl items-center justify-center py-28 md:mt-8 md:min-h-[17rem] md:py-6">
                         {focusedHobby > 0 && (
                           <HobbyCard
                             key={hobbies[focusedHobby - 1].title}
@@ -384,10 +369,8 @@ export function About() {
                         )}
                       </div>
                     )}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+              </div>
+            </motion.div>
           </div>
         </div>
       </div>

@@ -218,3 +218,39 @@ main > section {
 html {
   scroll-behavior: smooth;
 }
+
+/* Keep headings from breaking into awkward orphan words on narrow screens */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Phones: lighter backdrop blur keeps scrolling smooth without losing the
+   frosted-paper look. */
+@media (max-width: 767px) {
+  .glass {
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+  }
+
+  .glass-sticky {
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+  }
+}
+
+/* Respect reduced-motion preferences for CSS-driven movement as well. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

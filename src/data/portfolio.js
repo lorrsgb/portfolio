@@ -19,7 +19,8 @@ export const portfolioData = {
   hero: {
     name: 'Sophia Lorraine Banting',
     title: 'Computer Science Student',
-    tagline: 'Aspiring Data Scientist & Cybersecurity Analyst',
+    tagline:
+      "I'm an aspiring Data/Cybersecurity Analyst who has a passion in building with purpose",
     // Drop a transparent PNG named photo.png (or photo.jpg) into /public and it appears automatically.
     photoUrl: null,
     portraitCaption: null,

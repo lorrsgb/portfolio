@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useInView } from 'framer-motion'
+import { motion, useInView } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { portfolioData } from '../data/portfolio'
 import { skillIcons } from '../data/skillIcons'
@@ -53,7 +53,10 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
   const [hoveredCategory, setHoveredCategory] = useState(null)
 
   const activeGroup = skills.find((group) => group.group === activeCategory)
-  const activeSkills = activeGroup?.skills ?? []
+  // The map layer stays mounted (hidden) so every view keeps the section the
+  // same height. When closed, it previews the first category.
+  const displayGroup = activeGroup ?? skills[0]
+  const displaySkills = displayGroup?.skills ?? []
 
   const openCategory = (category) => {
     setActiveCategory(category)
@@ -193,16 +196,16 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
         </svg>
       </button>
 
-      <AnimatePresence initial={false} mode="wait">
-        {view === 'wheel' && (
-          <motion.div
-            key="wheel"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -14 }}
-            transition={fadeTransition}
-          >
-            <div className="relative mx-auto mt-8 w-full max-w-[640px]" style={{ perspective: '1600px' }}>
+      <div className="grid">
+        <motion.div
+          animate={view === 'wheel' ? { opacity: 1, y: 0 } : { opacity: 0, y: -14 }}
+          transition={fadeTransition}
+          aria-hidden={view !== 'wheel'}
+          inert={view !== 'wheel'}
+          className={`col-start-1 row-start-1 relative ${view === 'wheel' ? '' : 'pointer-events-none'}`}
+        >
+            <div className="absolute left-1/2 top-1/2 flex w-[min(92vw,880px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center">
+            <div className="relative w-full" style={{ perspective: '1600px' }}>
               {/* Soft grounding shadow */}
               <div
                 className="pointer-events-none absolute inset-x-14 bottom-1 h-10 rounded-[50%] bg-[#7a4a2c]/20 blur-2xl"
@@ -309,7 +312,7 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
                           y={sector.label.y}
                           textAnchor="middle"
                           fill={isActive ? '#8a4525' : '#575048'}
-                          fontFamily="'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, sans-serif"
+                          fontFamily="'League Spartan', 'Space Grotesk', ui-sans-serif, sans-serif"
                           fontSize="15"
                           fontWeight="700"
                           letterSpacing="1.2"
@@ -369,20 +372,19 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
               </div>
             </div>
 
-            <p className="mt-6 text-center text-base md:text-lg font-semibold uppercase tracking-[0.24em] text-muted/90">
+            <p className="mt-6 text-center text-base md:text-lg font-bold uppercase tracking-[0.24em] text-muted/90 font-['League_Spartan']">
               Explore my Skills
             </p>
-          </motion.div>
-        )}
+            </div>
+        </motion.div>
 
-        {view === 'map' && activeGroup && (
-          <motion.div
-            key="map"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -14 }}
-            transition={fadeTransition}
-          >
+        <motion.div
+          animate={view === 'map' ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          transition={fadeTransition}
+          aria-hidden={view !== 'map'}
+          inert={view !== 'map'}
+          className={`col-start-1 row-start-1 ${view === 'map' ? '' : 'pointer-events-none'}`}
+        >
             <div className="mx-auto mt-6 flex max-w-[540px] items-center justify-between gap-3">
               <button
                 type="button"
@@ -393,7 +395,7 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
                 <Chevron direction="left" />
               </button>
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-muted">
-                {activeGroup.group === 'Tools' ? 'Tools and Software' : `${activeGroup.group} Skills`}
+                {displayGroup.group === 'Tools' ? 'Tools and Software' : `${displayGroup.group} Skills`}
               </p>
               <span className="h-9 w-9" aria-hidden="true" />
             </div>
@@ -416,8 +418,8 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
                   strokeWidth="1"
                   vectorEffect="non-scaling-stroke"
                 />
-                {activeSkills.map((skill, index) => {
-                  const angle = (-90 + (360 / activeSkills.length) * index) * (Math.PI / 180)
+                {displaySkills.map((skill, index) => {
+                  const angle = (-90 + (360 / displaySkills.length) * index) * (Math.PI / 180)
                   const x = 50 + 35 * Math.cos(angle)
                   const y = 50 + 35 * Math.sin(angle)
 
@@ -442,12 +444,12 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
               <div className="absolute left-1/2 top-1/2 z-10 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full glass border border-primary/35 text-center shadow-lg shadow-primary/10 md:h-28 md:w-28">
                 <StarDoodle className="absolute top-3 h-4 w-4 md:top-4" />
                 <span className="px-3 font-serif text-base font-bold leading-tight text-primary md:text-lg">
-                  {activeGroup.group}
+                  {displayGroup.group}
                 </span>
               </div>
 
-              {activeSkills.map((skill, index) => {
-                const angle = (-90 + (360 / activeSkills.length) * index) * (Math.PI / 180)
+              {displaySkills.map((skill, index) => {
+                const angle = (-90 + (360 / displaySkills.length) * index) * (Math.PI / 180)
                 const x = 50 + 35 * Math.cos(angle)
                 const y = 50 + 35 * Math.sin(angle)
                 const isSelected = selectedSkill === skill
@@ -493,17 +495,14 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
               Click a skill to highlight the projects that use it.
             </p>
           </motion.div>
-        )}
 
-        {view === 'summary' && (
-          <motion.div
-            key="summary"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -14 }}
-            transition={fadeTransition}
-            className="mt-10 space-y-8 text-center"
-          >
+        <motion.div
+          animate={view === 'summary' ? { opacity: 1, y: 0 } : { opacity: 0, y: -14 }}
+          transition={fadeTransition}
+          aria-hidden={view !== 'summary'}
+          inert={view !== 'summary'}
+          className={`col-start-1 row-start-1 mt-10 space-y-8 text-center ${view === 'summary' ? '' : 'pointer-events-none'}`}
+        >
             {skills.map((group) => (
               <div key={group.group}>
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-muted mb-3">
@@ -535,8 +534,7 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
               </div>
             ))}
           </motion.div>
-        )}
-      </AnimatePresence>
+      </div>
     </motion.section>
   )
 }

@@ -39,7 +39,7 @@ export function Contact() {
       transition={{ duration: 0.5, ease: 'easeOut' }}
       className="relative scroll-mt-20 bg-tint-4 w-full border-b border-stone-300/80 py-12 md:py-16"
     >
-      <div className="relative px-6 md:px-16 lg:px-24 space-y-6">
+      <div className="relative mx-auto max-w-4xl px-6 md:px-16 lg:px-24 space-y-6">
         <div className="relative">
           <h2 className="font-serif text-2xl md:text-3xl font-bold text-primary">Contact</h2>
           <svg
@@ -96,7 +96,7 @@ export function Contact() {
           </svg>
         </span>
 
-        <div className="glass rounded-xl px-5 py-4">
+        <div className="glass max-w-md rounded-xl px-5 py-4">
           <a
             href={`mailto:${email}`}
             className="font-sans text-lg text-primary hover:text-primary-dark transition-colors"

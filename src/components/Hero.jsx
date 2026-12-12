@@ -82,7 +82,7 @@ export function Hero({ showPlaneDoodle = false, planeDoodleAngle = -12 }) {
             style={{ aspectRatio: '1776 / 984' }}
             aria-hidden="true"
           />
-          <h1 className="text-[clamp(1.85rem,3.8vw,3.75rem)] max-[359px]:text-[1.78rem] leading-tight font-serif font-normal tracking-tight text-heading">
+          <h1 className="text-[clamp(1.85rem,3.8vw,3.75rem)] max-[389px]:text-[clamp(1.6rem,7.8vw,1.85rem)] leading-tight font-serif font-normal tracking-tight text-heading">
             <span className="relative inline-block">
               <span className="relative inline-block">
                 <span className="italic text-[#A66E4E]">Hi</span>,
@@ -104,27 +104,33 @@ export function Hero({ showPlaneDoodle = false, planeDoodleAngle = -12 }) {
                 </span>
               </span>
               {' I\'m '}
-              {words.length ? words.join(' ') : lastWord}
-              <span
-                className="pointer-events-none absolute left-[20%] w-[80%]"
-                style={{ aspectRatio: '1300 / 576', bottom: 'calc(100% - 0.125em)' }}
-                aria-hidden="true"
-              >
-                <img
-                  src={`${import.meta.env.BASE_URL}squiggle.png`}
-                  alt=""
-                  loading="eager"
-                  decoding="async"
-                  draggable={false}
-                  className="pointer-events-none absolute max-w-none select-none"
-                  style={{
-                    width: '153.846%',
-                    left: '-29.538%',
-                    top: '-9.028%',
-                    transform: 'rotate(-6deg)',
-                  }}
-                />
-              </span>
+              {words.length ? (
+                <>
+                  {words.slice(0, -1).join(' ')}
+                  {words.length > 1 ? ' ' : ''}
+                  <span className="relative inline-block">
+                    {words[words.length - 1]}
+                    <img
+                      src={`${import.meta.env.BASE_URL}squiggle.png`}
+                      alt=""
+                      loading="eager"
+                      decoding="async"
+                      draggable={false}
+                      className="pointer-events-none absolute max-w-none select-none"
+                      style={{
+                        // Half the previous rendered size, anchored so the
+                        // heart sits directly above the "i" in the last name.
+                        width: '171.7%',
+                        left: '-41.4%',
+                        bottom: '50%',
+                        transform: 'rotate(-6deg)',
+                      }}
+                    />
+                  </span>
+                </>
+              ) : (
+                lastWord
+              )}
             </span>
             <br />
             <span>{lastWord}</span>
