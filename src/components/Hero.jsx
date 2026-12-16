@@ -110,22 +110,6 @@ export function Hero({ showPlaneDoodle = false, planeDoodleAngle = -12 }) {
                   {words.length > 1 ? ' ' : ''}
                   <span className="relative inline-block">
                     {words[words.length - 1]}
-                    <img
-                      src={`${import.meta.env.BASE_URL}squiggle.png`}
-                      alt=""
-                      loading="eager"
-                      decoding="async"
-                      draggable={false}
-                      className="pointer-events-none absolute max-w-none select-none"
-                      style={{
-                        // Half the previous rendered size, anchored so the
-                        // heart sits directly above the "i" in the last name.
-                        width: '171.7%',
-                        left: '-41.4%',
-                        bottom: '50%',
-                        transform: 'rotate(-6deg)',
-                      }}
-                    />
                   </span>
                 </>
               ) : (
