@@ -27,9 +27,9 @@ export function Hero({ showPlaneDoodle = false, planeDoodleAngle = -12 }) {
       initial={{ opacity: 0, y: 24 }}
       animate={isInView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="scroll-mt-20 bg-tint-1 w-full overflow-x-clip border-b border-stone-300/80 px-6 md:px-16 lg:px-24 py-14 md:py-24"
+      className="scroll-mt-20 bg-tint-1 w-full overflow-x-clip border-b border-stone-300/80"
     >
-      <div className="relative grid gap-10 md:grid-cols-2 md:items-center">
+      <div className="relative mx-auto grid w-full max-w-[1440px] gap-10 px-6 py-14 md:grid-cols-2 md:items-center md:px-16 md:py-24 lg:px-24 2xl:gap-12 2xl:py-28">
         <div className="relative text-center md:text-left space-y-4">
           {/* Small 4-point sparkle in the right margin above the heading */}
           <span className="absolute -top-4 -right-4 pointer-events-none" aria-hidden="true">
@@ -162,7 +162,7 @@ export function Hero({ showPlaneDoodle = false, planeDoodleAngle = -12 }) {
 
         <div className="flex flex-col items-center md:items-end">
           <div
-            className="relative w-72 h-[24rem] sm:h-[26rem] md:w-80 md:h-[28rem]"
+            className="relative h-[24rem] w-72 sm:h-[26rem] md:h-[clamp(28rem,31vw,30rem)] md:w-[clamp(20rem,22vw,21rem)]"
             onMouseMove={(e) => {
               const rect = e.currentTarget.getBoundingClientRect()
               portraitX.set(e.clientX - rect.left - rect.width / 2)

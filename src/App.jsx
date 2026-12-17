@@ -22,7 +22,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-bg text-heading font-sans">
+      <div className="min-h-screen overflow-x-clip bg-bg text-heading font-sans">
         <PaperPlaneIntro onLanded={handlePlaneLanded} />
         <Nav />
 

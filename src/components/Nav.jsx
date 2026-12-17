@@ -65,12 +65,12 @@ export function Nav() {
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="relative sticky top-0 z-50 glass-sticky px-6 md:px-16 lg:px-24 py-4"
+      className="relative sticky top-0 z-50 glass-sticky"
     >
-      <nav className="flex items-center justify-between gap-4">
+      <nav className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-6 py-4 md:px-16 lg:px-24">
         <a
           href="#home"
-          className="flex shrink-0 items-center gap-2.5 font-semibold text-lg text-heading max-[389px]:text-[0.85rem]"
+          className="flex min-w-0 items-center gap-2.5 font-semibold text-[0.95rem] text-heading sm:text-lg max-[389px]:text-[0.85rem]"
         >
           <img
             src={`${import.meta.env.BASE_URL}favicon.png?v=3`}

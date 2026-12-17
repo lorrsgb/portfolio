@@ -37,11 +37,12 @@ export function Contact() {
       initial={{ opacity: 0, y: 24 }}
       animate={isInView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="relative scroll-mt-20 bg-tint-4 w-full border-b border-stone-300/80 py-12 md:py-16"
+      className="relative scroll-mt-20 bg-tint-4 w-full border-b border-stone-300/80"
     >
+      <div className="mx-auto w-full max-w-[1440px] py-12 md:py-16 2xl:py-20">
       <div className="relative mx-auto max-w-4xl px-6 md:px-16 lg:px-24 space-y-6">
         <div className="relative">
-          <h2 className="font-serif text-2xl md:text-3xl font-bold text-primary">Contact</h2>
+          <h2 className="font-serif text-2xl md:text-3xl 2xl:text-[2.125rem] 2xl:leading-tight font-bold text-primary">Contact</h2>
           <svg
             className="absolute -bottom-2 left-0 w-28 h-4 text-primary pointer-events-none"
             viewBox="0 0 110 8"
@@ -99,7 +100,7 @@ export function Contact() {
         <div className="glass max-w-md rounded-xl px-5 py-4">
           <a
             href={`mailto:${email}`}
-            className="font-sans text-lg text-primary hover:text-primary-dark transition-colors"
+            className="break-words font-sans text-base text-primary hover:text-primary-dark transition-colors sm:text-lg"
           >
             {email}
           </a>
@@ -150,6 +151,7 @@ export function Contact() {
         <p className="pt-2 pb-1 text-center text-xs md:text-sm text-muted/80">
           © 2026 Sophia Lorraine Banting. Built with purpose.
         </p>
+      </div>
       </div>
     </motion.section>
   )

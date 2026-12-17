@@ -146,8 +146,9 @@ export function About() {
       initial={{ opacity: 0, y: 24 }}
       animate={isInView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="relative scroll-mt-20 bg-tint-3 w-full border-b border-stone-300/80 py-12 md:py-16"
+      className="relative scroll-mt-20 bg-tint-3 w-full border-b border-stone-300/80"
     >
+      <div className="relative mx-auto w-full max-w-[1440px] px-6 py-12 md:px-16 md:py-16 lg:px-24 2xl:py-20">
       {/* Tiny star near the top-right of the section */}
       <span className="absolute top-10 right-10 pointer-events-none" aria-hidden="true">
         <svg
@@ -163,11 +164,10 @@ export function About() {
         </svg>
       </span>
 
-      <div className="px-6 md:px-16 lg:px-24">
         <div className="relative mx-auto max-w-5xl">
           {/* Shared section header */}
           <div className="relative">
-            <h2 className="text-center font-serif text-2xl md:text-3xl font-bold text-primary">
+            <h2 className="text-center font-serif text-2xl md:text-3xl 2xl:text-[2.125rem] 2xl:leading-tight font-bold text-primary">
               About me
             </h2>
             {/* Wavy underline accent beneath the header */}

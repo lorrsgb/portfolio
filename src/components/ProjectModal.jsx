@@ -12,14 +12,14 @@ export function ProjectModal({ project, onClose }) {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={close}
-        className="fixed inset-0 z-50 flex items-center justify-center px-6 py-8 bg-black/40 backdrop-blur-2xl"
+        className="fixed inset-0 z-50 flex items-center justify-center px-4 py-8 sm:px-6 bg-black/40 backdrop-blur-2xl"
       >
         <motion.div
           initial={{ scale: 0.96, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.96, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
-          className="glass rounded-2xl p-8 md:p-10 max-w-2xl w-full max-h-[90vh] overflow-y-auto space-y-6 shadow-2xl"
+          className="glass rounded-2xl p-6 sm:p-8 md:p-10 max-w-2xl w-full max-h-[90vh] overflow-y-auto space-y-6 shadow-2xl"
         >
           <div className="flex items-start justify-between gap-4">
             <div>

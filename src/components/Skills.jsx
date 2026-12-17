@@ -92,8 +92,9 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
       initial={{ opacity: 0, y: 24 }}
       animate={isInView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="relative scroll-mt-20 bg-tint-3 px-6 md:px-16 lg:px-24 w-full border-b border-stone-300/80 py-12 md:py-16"
+      className="relative scroll-mt-20 bg-tint-3 w-full border-b border-stone-300/80"
     >
+      <div className="relative mx-auto w-full max-w-[1440px] px-6 py-12 md:px-16 md:py-16 lg:px-24 2xl:py-20">
       {/* Journal sketches kept strictly in the section background */}
       <Sketch
         src="/sketch-1.png"
@@ -160,7 +161,7 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
         </svg>
       </span>
 
-      <h2 className="text-center font-serif text-2xl md:text-3xl font-bold text-primary">
+      <h2 className="text-center font-serif text-2xl md:text-3xl 2xl:text-[2.125rem] 2xl:leading-tight font-bold text-primary">
         Skills
       </h2>
       <button
@@ -534,6 +535,7 @@ export function Skills({ selectedSkill, setSelectedSkill }) {
               </div>
             ))}
           </motion.div>
+      </div>
       </div>
     </motion.section>
   )

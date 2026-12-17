@@ -20,8 +20,9 @@ export function Projects({ selectedSkill = null }) {
       initial={{ opacity: 0, y: 24 }}
       animate={isInView ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="relative scroll-mt-20 bg-tint-2 w-full border-b border-stone-300/80 py-12 md:py-16"
+      className="relative scroll-mt-20 bg-tint-2 w-full border-b border-stone-300/80"
     >
+      <div className="relative mx-auto w-full max-w-[1440px] px-6 py-12 md:px-16 md:py-16 lg:px-24 2xl:py-20">
       {/* Journal sketch kept in the section background */}
       <Sketch
         src="/sketch-2.png"
@@ -103,8 +104,8 @@ export function Projects({ selectedSkill = null }) {
         <MagnifierDoodle className="w-9 h-9" />
       </span>
 
-      <div className="px-6 md:px-16 lg:px-24 space-y-6">
-        <h2 className="text-center font-serif text-2xl md:text-3xl font-bold text-primary">
+      <div className="space-y-6">
+        <h2 className="text-center font-serif text-2xl md:text-3xl 2xl:text-[2.125rem] 2xl:leading-tight font-bold text-primary">
           Project Gallery
         </h2>
         <p className="mt-3 text-center text-muted max-w-xl mx-auto">
@@ -140,6 +141,7 @@ export function Projects({ selectedSkill = null }) {
             ))}
           </div>
         </AnimatePresence>
+      </div>
       </div>
 
       <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
